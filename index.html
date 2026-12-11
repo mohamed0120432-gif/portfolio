@@ -429,6 +429,23 @@
                         <p>مونتاج فيديو تعريفي مع ضبط الإضاءة، الصوت، وإضافة النصوص التلقائية.</p>
                     </div>
                 </div>
+
+                <!-- ===== كارت الفيديو الجديد =====
+                     حط ملف الفيديو هنا باسم montage.mp4 جنب index.html،
+                     والكارت ده هيظهر لوحده أول ما الملف يتحمّل.
+                     لو مش عايزه، امسح الكارت ده كله. -->
+                <div class="video-card" id="card-new" style="display:none;">
+                    <div class="video-wrapper">
+                        <video id="v-new" controls preload="metadata">
+                            <source src="montage.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <h3>ريل مونتاج</h3>
+                        <p>مونتاج سريع بإيقاع، تصحيح ألوان وإضاءة، وموسيقى متظبطة على القطعات.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -440,5 +457,21 @@
         </div>
     </footer>
 
+    <script>
+    (function () {
+        var v = document.getElementById('v-new');
+        var card = document.getElementById('card-new');
+        if (!v || !card) return;
+        function show() { card.style.display = ''; }
+        function hide() { card.style.display = 'none'; }
+        v.addEventListener('loadedmetadata', show);
+        v.addEventListener('error', hide, true);
+        var src = v.querySelector('source');
+        if (src) src.addEventListener('error', hide);
+        setTimeout(function () {
+            if (v.readyState === 0) hide();
+        }, 4000);
+    })();
+    </script>
 </body>
 </html>
