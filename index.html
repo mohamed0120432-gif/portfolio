@@ -311,6 +311,26 @@
             color: #7b8a99;
         }
 
+        .v-ph {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: linear-gradient(150deg, #e8f5e9 0%, #d7ece0 55%, #cfe8ef 100%);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+
+        .v-ph i {
+            font-size: 2.6rem;
+            opacity: 0.55;
+        }
+
         @media (max-width: 768px) {
             .hero-card {
                 padding: 25px;
@@ -431,15 +451,17 @@
                 </div>
 
                 <!-- ===== كارت الفيديو الجديد =====
-                     حط ملف الفيديو هنا باسم montage.mp4 جنب index.html،
-                     والكارت ده هيظهر لوحده أول ما الملف يتحمّل.
-                     لو مش عايزه، امسح الكارت ده كله. -->
-                <div class="video-card" id="card-new" style="display:none;">
+                     حط ملف الفيديو باسم montage.mp4 جنب index.html،
+                     والكارت هيعرضه بدل كلمة «قريبًا» لوحده. -->
+                <div class="video-card" id="card-new">
                     <div class="video-wrapper">
-                        <video id="v-new" controls preload="metadata">
+                        <video id="v-new" controls preload="metadata" style="display:none;">
                             <source src="montage.mp4" type="video/mp4">
-                            متصفحك لا يدعم تشغيل الفيديو.
                         </video>
+                        <div class="v-ph" id="v-ph">
+                            <i class="fas fa-film"></i>
+                            <span>قريبًا</span>
+                        </div>
                     </div>
                     <div class="video-info">
                         <h3>ريل مونتاج</h3>
@@ -460,17 +482,12 @@
     <script>
     (function () {
         var v = document.getElementById('v-new');
-        var card = document.getElementById('card-new');
-        if (!v || !card) return;
-        function show() { card.style.display = ''; }
-        function hide() { card.style.display = 'none'; }
-        v.addEventListener('loadedmetadata', show);
-        v.addEventListener('error', hide, true);
-        var src = v.querySelector('source');
-        if (src) src.addEventListener('error', hide);
-        setTimeout(function () {
-            if (v.readyState === 0) hide();
-        }, 4000);
+        var ph = document.getElementById('v-ph');
+        if (!v || !ph) return;
+        v.addEventListener('loadedmetadata', function () {
+            ph.style.display = 'none';
+            v.style.display = 'block';
+        });
     })();
     </script>
 </body>
