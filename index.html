@@ -288,6 +288,29 @@
             border-top: 1px solid rgba(46, 125, 50, 0.15);
         }
 
+        .work-line-wrap {
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .work-line {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--primary-dark);
+            border: 1px solid #a5d6a7;
+            border-radius: 50px;
+            padding: 12px 22px;
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+
+        footer .footer-note {
+            margin-top: 8px;
+            font-size: 0.82rem;
+            font-weight: 400;
+            color: #7b8a99;
+        }
+
         @media (max-width: 768px) {
             .hero-card {
                 padding: 25px;
@@ -297,7 +320,8 @@
                 text-align: center;
             }
             .hero-text h1 {
-                font-size: 2rem;
+                font-size: 1.62rem;
+                line-height: 1.25;
             }
             .bio {
                 border-right: none;
@@ -316,9 +340,8 @@
             <div class="hero-card">
                 <div class="hero-grid">
                     <div class="hero-text">
-                        <span class="badge"><i class="fas fa-graduation-cap"></i> طالب بالصف الأول الثانوي الأزهري • 15 سنة</span>
                         <h1>محمد أحمد سعيد محمد</h1>
-                        <p class="subtitle">مونتير محترف وصانع محتوى تقني (Video Editor & Content Creator)</p>
+                        <p class="subtitle">مونتير ومصمم محتوى (Video Editor &amp; Content Creator)</p>
                         
                         <div class="bio">
                             أهلاً بيك في موقعي الشخصي! أنا محمد، شغوف بعالم المونتاج وصناعة الفيديوهات. أمتلك القدرة على تحويل أي فكرة أو لقطات خام إلى فيديو احترافي جذاب يناسب منصات السوشيال ميديا (تيك توك، ريلز، يوتيوب)، مع إضافة المؤثرات البصرية والصوتية، تصحيح الألوان، والكتابة الديناميكية على الفيديو بأعلى جودة.
@@ -365,6 +388,9 @@
                     <p style="color: var(--text-muted); font-size: 0.9rem;">إضافة ترجمة ونصوص متحركة تزيد من تفاعل الفيديو.</p>
                 </div>
             </div>
+            <div class="work-line-wrap">
+                <p class="work-line"><i class="fas fa-bolt"></i> ابعتلي الفيديو الخام، وأرجّعلك ريل جاهز للنشر في ٢٤ ساعة.</p>
+            </div>
         </div>
     </section>
 
@@ -410,6 +436,7 @@
     <footer>
         <div class="container">
             <p>جميع الحقوق محفوظة &copy; 2026 - محمد أحمد سعيد محمد</p>
+            <p class="footer-note">طالب بالصف الأول الثانوي الأزهري • 15 سنة</p>
         </div>
     </footer>
 
